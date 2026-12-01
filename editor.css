@@ -1,0 +1,49 @@
+.editor { padding-block: 24px 70vh; } /* 마지막 영역도 탭으로 상단까지 이동할 수 있는 여백 */
+.tabs { gap: 4px; overflow-x: auto; padding-block: 4px 12px; }
+.topbar .tabs a { padding: 4px 12px; border-radius: 6px; color: var(--muted); font-size: 14px; transition: transform .15s ease; }
+.topbar .tabs a:hover { text-decoration: none; box-shadow: 0 3px 10px rgba(0, 0, 0, .22); }
+.topbar .tabs a[aria-current="true"] { background: var(--accent-soft); color: var(--text); font-weight: 700; }
+.tabs a:focus-visible { outline-offset: -2px; }
+.editor .panel { scroll-margin-top: 44px; } /* 탭 줄 높이만큼 여유 */
+.state { color: var(--muted); font-size: 13px; }
+.help { color: var(--muted); }
+.notice { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 16px; padding: 12px 16px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent-soft); }
+.editor .panel { margin-bottom: 20px; }
+.editor .panel-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.item {margin-bottom: 12px; padding: 14px; border: 1px solid var(--border); border-radius: 8px; }
+.item-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; margin-bottom: 10px; }
+.item-head strong { margin-right: auto; font-family: var(--mono); font-size: 13px; }
+html { overflow-anchor: none; } /* 펼침/접힘 때의 스크롤 위치는 editor.js에서 직접 맞춤 */
+.item-toggle { display: flex; flex: 1; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; min-width: 0; padding: 4px 0; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; }
+.item-toggle strong { margin: 0; }
+.summary { color: var(--muted); font-size: 12px; }
+.collapsible .item-head { margin-bottom: 0; }
+.collapsible .item-body { padding-top: 10px; }
+.collapsible:not(.open) .item-body { display: none; }
+.collapsible { position: relative; transition: transform .2s ease, box-shadow .2s ease, border-color .2s; }
+.collapsible.open { border-color: var(--accent); }
+.collapsible:focus-within { border-color: var(--accent); box-shadow: var(--shadow); }
+/* 커서가 올라간 항목 강조 */
+@media (hover: hover) {
+  .collapsible:hover { z-index: 1; transform: scale(1.015); border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent), 0 12px 30px rgba(60, 45, 30, .18); }
+  .collapsible:hover .item-toggle strong { color: var(--accent); }
+  .topbar .tabs a:hover { transform: scale(1.1); }
+}
+/* 탭으로 이동한 영역 확대. --zoom(0~1)은 editor.js에서 설정 */
+.editor .panel.zoomed { position: relative; z-index: 1; transform-origin: top center; transform: scale(calc(1 + .015 * var(--zoom))); border-color: var(--accent); box-shadow: 0 0 0 calc(2px * var(--zoom)) var(--accent), 0 calc(12px * var(--zoom)) calc(30px * var(--zoom)) rgba(60, 45, 30, .18); }
+.file-picker { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.picker-warning { flex-basis: 100%; color: var(--accent); font-weight: 700; }
+.picker-warning:empty { display: none; }
+.group { margin-bottom: 20px; }
+.group-title { display: flex; align-items: center; gap: 8px; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--border); font: 700 14px var(--sans); }
+
+.preview-dialog { width: min(1100px, 96vw); height: 92vh; max-width: none; max-height: none; padding: 0; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); overflow: hidden; }
+.preview-dialog[open] { display: flex; flex-direction: column; }
+.preview-dialog::backdrop { background: rgba(0, 0, 0, .5); }
+#frame-box { flex: 1; min-height: 0; }
+#frame-box iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+
+@media (max-width: 720px) {
+  .state { display: none; }
+}
